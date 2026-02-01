@@ -14,7 +14,6 @@ This project uses [`uv`](https://github.com/astral-sh/uv) for fast, reliable Pyt
 pathlib_practice/
 ├── pyproject.toml      # Project configuration
 ├── README.md           # This guide
-├── Tutorial_Guide.md   # Detailed step-by-step tutorial (copy of this README)
 ├── challenge_1_scout.py
 ├── challenge_2_backup.py
 ├── challenge_3_janitor.py
