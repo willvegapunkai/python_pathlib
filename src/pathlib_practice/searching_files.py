@@ -18,8 +18,9 @@ print(f"Found {len(all_py_files)} Python files in {p}.")
 for f in all_py_files:
     print(f)
 
+# 3. Find files based on size
 print("\n--- Large JSON files ---")
 # Iterate and filter
-for file in p.glob("*.json"):
+for file in p.rglob("*.json"):
     if file.stat().st_size > 1024:  # File size > 1KB
         print(f"Large JSON file: {file.name}")

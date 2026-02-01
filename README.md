@@ -8,12 +8,21 @@ This project explores Python's `pathlib` module for modern file path manipulatio
 pathlib_practice/
 ├── pyproject.toml      # Project configuration
 ├── README.md           # This guide
+├── Tutorial_Guide.md   # Detailed step-by-step tutorial
+├── challenge_1_scout.py
+├── challenge_2_backup.py
+├── challenge_3_janitor.py
+├── data/               # Sample data directory
 ├── src/
 │   └── pathlib_practice/
 │       ├── __init__.py
 │       ├── basic_usage.py
+│       ├── cleanup.py
+│       ├── metadata.py
+│       ├── organizer.py
 │       ├── path_manipulation.py
 │       ├── read_write_files.py
+│       ├── renaming_moving.py
 │       └── searching_files.py
 └── .python-version    # Managed python version
 ```
@@ -27,6 +36,15 @@ uv run src/pathlib_practice/basic_usage.py
 uv run src/pathlib_practice/searching_files.py
 uv run src/pathlib_practice/read_write_files.py
 uv run src/pathlib_practice/path_manipulation.py
+uv run src/pathlib_practice/renaming_moving.py
+uv run src/pathlib_practice/metadata.py
+uv run src/pathlib_practice/cleanup.py
+uv run src/pathlib_practice/organizer.py
+
+# Challenges
+uv run challenge_1_scout.py
+uv run challenge_2_backup.py
+uv run challenge_3_janitor.py
 ```
 
 ---
@@ -47,6 +65,7 @@ file_path = current_dir / "data" / "example.txt"
 print(f"Name:   {file_path.name}")    # example.txt
 print(f"Stem:   {file_path.stem}")    # example
 print(f"Suffix: {file_path.suffix}")  # .txt
+print(f"Parent: {file_path.parent}")  # .../data
 ```
 
 ## 2. Practical Usage (Searching & Manipulation)
@@ -57,8 +76,9 @@ File: `src/pathlib_practice/searching_files.py`
 ```python
 from pathlib import Path
 
-p = Path('.') # Start in current directory
-all_py_files = list(p.rglob('*.py')) # Recursive search
+p = Path("data")
+# Find all .py files recursively
+all_py_files = list(p.rglob("*.py"))
 ```
 
 ### B. Reading and Writing Files
@@ -67,7 +87,7 @@ File: `src/pathlib_practice/read_write_files.py`
 ```python
 from pathlib import Path
 
-config_file = Path('settings.conf')
+config_file = Path("data/settings.conf")
 config_file.write_text("mode=production\nverbose=true")
 content = config_file.read_text()
 ```
@@ -78,7 +98,7 @@ File: `src/pathlib_practice/path_manipulation.py`
 ```python
 from pathlib import Path
 
-archive_dir = Path('backups') / '2023' / 'october'
+archive_dir = Path("data") / "backups" / "2023" / "october"
 archive_dir.mkdir(parents=True, exist_ok=True)
 ```
 
